@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LiveKit + Cartesia (minimal)
 
-## Getting Started
+Join a LiveKit room in the browser; Next.js mints a JWT, calls Cartesia TTS, and you publish the WAV via Web Audio so others in the room hear it.
 
-First, run the development server:
+## Run
+
+```bash
+npm install && cp .env.example .env.local
+```
+
+Fill `.env.local`: `NEXT_PUBLIC_LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `CARTESIA_API_KEY` (optional `CARTESIA_MODEL_ID`, `CARTESIA_VOICE_ID`).
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 → **Connect** → **Generate & publish TTS**. Same room in a second tab to hear it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If `npm install` fails on `~/.npm` permissions, use a writable cache, e.g. `NPM_CONFIG_CACHE=/tmp/npm-cache npm install`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Where the code lives:** `app/api/livekit-token` (JWT), `app/api/tts` (Cartesia; import `@cartesia/cartesia-js/client` not the package root—root re-exports backcompat that pulls optional `ws` and breaks Next/Turbopack), `app/page.tsx` (room + TTS publish).
 
-## Learn More
+## Playground ideas (Cartesia)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. One “LiveKit + Cartesia” view: env checklist, copyable model/voice/API version, note that keys stay server-side.
+2. Output preset for browser decode: `wav` + `pcm_s16le` + sample rate.
+3. Structured errors + link to a minimal LiveKit token snippet next to TTS.
